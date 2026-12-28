@@ -54,8 +54,8 @@ const PROJECTS = [
     owner: "trueone",
     type: "Clothing",
     text: "An original classic Shirt and Pants robe with glowing violet gems, plus a low-poly hood, wings and orb staff. Glow is shown in the renders; in-game the gems show as bright colour.",
-    stats: { "Templates": "585 × 559", "Hood": "3,520 triangles", "Wings": "1,208 triangles", "Staff": "1,464 triangles", "Textures": "1024" },
-    images: [["hollow_threequarter.jpg", "Three-quarter"], ["hollow_front.jpg", "Front"], ["hollow_side.jpg", "Side"], ["hollow_back.jpg", "Back"], ["hollow_closeup.jpg", "Close-up"], ["hollow_sheet.jpg", "All views"], ["hollow_accessories_check.jpg", "Hood, wings and staff"]],
+    stats: { "Templates": "585 × 559", "Textures": "1024" },
+    images: [["hollow_threequarter.jpg", "Three-quarter"], ["hollow_front.jpg", "Front"], ["hollow_side.jpg", "Side"], ["hollow_back.jpg", "Back"], ["hollow_closeup.jpg", "Close-up"], ["hollow_sheet.jpg", "All views"]],
   },
   {
     title: "Knight Armour",
