@@ -8,17 +8,6 @@ const SITE = {
 // images: [file in the images folder, label]. The first one is the cover.
 const PROJECTS = [
   {
-    title: "Veyrskald, Storm Dragon",
-    owner: "trueone",
-    model: "dragon.js",
-    start: [-0.75, 1.25],
-    type: "Creatures",
-    text: "An original dragon in flight, sculpted in high detail for display. The 3D view is a lighter preview.",
-    stats: {},
-    wide: true,
-    images: [["dragon_hero.jpg", "Hero"], ["dragon_head.jpg", "Head"], ["dragon_side.jpg", "Side"], ["dragon_above.jpg", "From above"], ["dragon_wireframe.jpg", "Wireframe (3D view)"]],
-  },
-  {
     title: "Dark Keyblade (fan art)",
     model: "keyblade.js",
     start: [0.5, 1],
