@@ -19,6 +19,17 @@ const PROJECTS = [
     images: [["dragon_hero.jpg", "Hero"], ["dragon_head.jpg", "Head"], ["dragon_side.jpg", "Side"], ["dragon_above.jpg", "From above"], ["dragon_wireframe.jpg", "Wireframe (3D view)"]],
   },
   {
+    title: "Ember Greatsword",
+    owner: "trueone",
+    model: "sword.js",
+    start: [0.35, 1],
+    type: "Weapons",
+    text: "A glowing greatsword with engraved runes, a cloth-wrapped grip and a spiked pommel. Made as a high-poly display piece, with a lighter version built to Roblox's triangle and texture limits. The 3D view shows the Roblox version.",
+    stats: { "High-poly": "about 134,000 triangles", "Roblox version": "1,094 triangles", "Textures": "1024 × 1024" },
+    images: [["ember_hero.jpg", "Hero"], ["ember_blade.jpg", "Blade"], ["ember_handle.jpg", "Handle"], ["ember_wireframe.jpg", "Wireframe (Roblox version)"]],
+    credit: "3D model by trueone, based on a reference design.",
+  },
+  {
     title: "Plate Armour",
     owner: "trueone",
     type: "Armour",
