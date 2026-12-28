@@ -8,6 +8,42 @@ const SITE = {
 // images: [file in the images folder, label]. The first one is the cover.
 const PROJECTS = [
   {
+    title: "Veyrskald, Storm Dragon",
+    owner: "trueone",
+    model: "dragon.js",
+    start: [-0.75, 1.25],
+    type: "Creatures",
+    text: "An original dragon in flight, sculpted in high detail for display. The 3D view is a lighter preview.",
+    stats: {},
+    wide: true,
+    images: [["dragon_hero.jpg", "Hero"], ["dragon_head.jpg", "Head"], ["dragon_side.jpg", "Side"], ["dragon_above.jpg", "From above"], ["dragon_wireframe.jpg", "Wireframe (3D view)"]],
+  },
+  {
+    title: "Dragon Warlord Armour",
+    owner: "trueone",
+    type: "Armour",
+    text: "An original low-poly dragon armour set for an R6 character: horned helmet with a white mane, engraved gold plates, clawed gauntlets and boots, wings and a tail. Eight pieces, ready for Roblox.",
+    stats: { "Triangles": "9,423 (every piece under 4,000)", "Textures": "4 maps at 1024", "Format": "FBX" },
+    wide: true,
+    images: [["drake_hero.jpg", "Hero"], ["drake_front.jpg", "Front"], ["drake_side.jpg", "Side"], ["drake_back.jpg", "Back"], ["drake_wireframe.jpg", "Wireframe"]],
+  },
+  {
+    title: "Hollow Magus",
+    owner: "trueone",
+    type: "Clothing",
+    text: "An original classic Shirt and Pants robe with glowing violet gems, plus a low-poly hood, wings and orb staff. Glow is shown in the renders; in-game the gems show as bright colour.",
+    stats: { "Templates": "585 × 559", "Hood": "3,520 triangles", "Wings": "1,208 triangles", "Staff": "1,464 triangles", "Textures": "1024" },
+    images: [["hollow_threequarter.jpg", "Three-quarter"], ["hollow_front.jpg", "Front"], ["hollow_side.jpg", "Side"], ["hollow_back.jpg", "Back"], ["hollow_closeup.jpg", "Close-up"], ["hollow_sheet.jpg", "All views"], ["hollow_accessories_check.jpg", "Hood, wings and staff"]],
+  },
+  {
+    title: "Knight Armour",
+    owner: "trueone",
+    type: "Armour",
+    text: "An original low-poly knight set for an R6 character: helmet with mail hood, lion breastplate, pauldrons, tabard, tattered cape and greaves.",
+    stats: { "Triangles": "5,728 (six pieces)", "Textures": "4 maps at 1024", "Format": "FBX" },
+    images: [["knight_hero.jpg", "Hero"], ["knight_front.jpg", "Front"], ["knight_side.jpg", "Side"], ["knight_back.jpg", "Back"], ["knight_wireframe.jpg", "Wireframe"]],
+  },
+  {
     title: "Ember Greatsword",
     owner: "trueone",
     model: "sword.js",
