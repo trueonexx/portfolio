@@ -31,7 +31,7 @@ function open(p) {
   $(".info p", viewer).textContent = p.text;
   $("dl", viewer).replaceChildren(...Object.entries(p.stats).flatMap(([k, v]) =>
     [make("dt", { textContent: k }), make("dd", { textContent: v })]));
-  $(".owner", viewer).textContent = p.owner ? "© " + p.owner + ". All rights reserved." : "";
+  $(".owner", viewer).textContent = p.credit || (p.owner ? "© " + p.owner + ". All rights reserved." : "");
   const canvas = $(".stage canvas", viewer);
   const mark = $(".mark", viewer);
   mark.textContent = p.owner ? "© " + p.owner : "";
@@ -54,7 +54,7 @@ function open(p) {
   const status = $(".status", viewer);
   status.textContent = "";
   if (p.model) {
-    let views = [["3D view", "light"]];
+    let views = [["3D 4K", "hd"], ["3D light", "light"]];
     // phones and small screens get the light model first, as the 4K one needs a lot of memory
     if (matchMedia("(max-width: 720px), (pointer: coarse)").matches) views = views.reverse();
     thumbs.prepend(...views.map(([name, quality]) => {
