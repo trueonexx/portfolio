@@ -8,6 +8,17 @@ const SITE = {
 // images: [file in the images folder, label]. The first one is the cover.
 const PROJECTS = [
   {
+    title: "Veyrskald, Storm Dragon",
+    owner: "trueone",
+    model: "dragon.js",
+    start: [-0.75, 1.25],
+    type: "Creatures",
+    text: "An original dragon in flight, sculpted in high detail for display, not for use in-game. The triangle count is for the original; the 3D view is a lighter preview.",
+    stats: { "Triangles": "about 6.2 million", "3D preview": "about 89,000 triangles" },
+    wide: true,
+    images: [["dragon_hero.jpg", "Hero"], ["dragon_head.jpg", "Head"], ["dragon_side.jpg", "Side"], ["dragon_above.jpg", "From above"], ["dragon_wireframe.jpg", "Wireframe (3D view)"]],
+  },
+  {
     title: "Plate Armour",
     owner: "trueone",
     type: "Armour",
@@ -34,7 +45,7 @@ const PROJECTS = [
   {
     title: "Reaper Scythe",
     owner: "trueone",
-    model: true,
+    model: "model.js",
     type: "Weapons",
     text: "A high-detail showcase model, not for use in-game. The stats are for the original; the 3D view is a lighter preview.",
     stats: { "Triangles": "about 2.2 million", "Textures": "4K", "Parts": "30" },

@@ -6,9 +6,9 @@ const addScript = (src) => scripts[src] ||= new Promise((onload, fail) => {
   document.head.append(Object.assign(document.createElement("script"), { src, onload, onerror: () => { delete scripts[src]; fail(new Error("Could not load " + src)); } }));
 });
 
-// quality "light" is model.js; "hd" is the four files in model_hd, with 4K textures
-async function view3d(canvas, quality, status = () => {}) {
-  if (loaded.has(canvas)) return loaded.get(canvas)(quality, status);
+// file is a script holding one model; start is its first angle and zoom
+async function view3d(canvas, file, start = [0.5, 1], status = () => {}) {
+  if (loaded.has(canvas)) return loaded.get(canvas)(file, start, status);
   const gl = canvas.getContext("webgl2");
   let yaw = 0.5, pitch = 0, zoom = 1, parts = [], queued = false, wanted;
   const models = {};
@@ -115,13 +115,14 @@ async function view3d(canvas, quality, status = () => {}) {
     return tex;
   };
 
-  const build = async (m, hd) => {
+  const build = async (m) => {
+    const hd = m.packed;
     const [v, idx] = await Promise.all([buffer(m.v), buffer(m.i)]);
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
-    // size, type, normalised, offset. The HD file packs a vertex into 16 bytes instead of 32.
+    // size, type, normalised, offset. A packed file fits a vertex into 16 bytes instead of 32.
     const layout = hd ? [[3, gl.SHORT, true, 0], [3, gl.BYTE, true, 8], [2, gl.UNSIGNED_SHORT, true, 12]]
       : [[3, gl.FLOAT, false, 0], [3, gl.FLOAT, false, 12], [2, gl.FLOAT, false, 24]];
     layout.forEach(([size, type, norm, offset], k) => {
@@ -134,48 +135,33 @@ async function view3d(canvas, quality, status = () => {}) {
     return { vao, tex: await texture(m.tex), bump: m.bump ? await texture(m.bump) : null, metal: m.metal, count: idx.byteLength / 4 };
   };
 
-  const load = async (name, say) => {
+  const load = async (name) => {
+    await addScript(name);
     const built = [];
-    if (name === "hd") {
-      for (let i = 0; i < 4; i++) {
-        say("You can rotate it now. 4K detail is loading: " + (i + 1) + " of 4");
-        await addScript("model_hd/" + i + ".js");
-        built.push(await build(window.HD[i], true));
-        delete window.HD[i];
-        delete scripts["model_hd/" + i + ".js"];
-      }
-    } else {
-      say("Loading 3D model");
-      await addScript("model.js");
-      for (const m of window.MODEL) built.push(await build(m, false));
-    }
+    for (const m of (window.MODELS || {})[name] || window.MODEL) built.push(await build(m));
     return built;
   };
 
-  const select = async (name, status) => {
+  const select = async (name, start, status) => {
+    if (wanted !== name) {
+      [yaw, pitch, zoom, parts] = [start[0], 0, start[1], []];
+      draw();
+    }
     wanted = name;
     const say = (text) => { if (wanted === name) status(text); };
     try {
-      if (name === "hd" && !models.hd) {
-        // show the light model at once, so nobody waits at a black screen
-        say("Loading 3D model");
-        const light = await (models.light ||= load("light", say));
-        if (wanted !== name) return;
-        parts = light;
-        draw();
-      }
-      models[name] ||= load(name, say);
-      const built = await models[name];
+      say("Loading 3D model");
+      const built = await (models[name] ||= load(name));
       if (wanted !== name) return;
       parts = built;
       say("");
       draw();
     } catch (error) {
       delete models[name];
-      say(parts.length ? "The 4K version could not load. Showing the light one." : "The 3D model could not load.");
+      say("The 3D model could not load.");
       console.error(error);
     }
   };
   loaded.set(canvas, select);
-  return select(quality, status);
+  return select(file, start, status);
 }

@@ -54,18 +54,13 @@ function open(p) {
   const status = $(".status", viewer);
   status.textContent = "";
   if (p.model) {
-    let views = [["3D view", "light"]];
-    // phones and small screens get the light model first, as the 4K one needs a lot of memory
-    if (matchMedia("(max-width: 720px), (pointer: coarse)").matches) views = views.reverse();
-    thumbs.prepend(...views.map(([name, quality]) => {
-      const b = make("button", { textContent: name });
-      b.onclick = () => {
-        mode(true);
-        for (const t of thumbs.children) t.setAttribute("aria-pressed", t === b);
-        view3d(canvas, quality, (text) => { status.textContent = text; });
-      };
-      return b;
-    }));
+    const b = make("button", { textContent: "3D view" });
+    b.onclick = () => {
+      mode(true);
+      for (const t of thumbs.children) t.setAttribute("aria-pressed", t === b);
+      view3d(canvas, p.model, p.start, (text) => { status.textContent = text; });
+    };
+    thumbs.prepend(b);
   }
   viewer.showModal();
   thumbs.firstChild.click();
