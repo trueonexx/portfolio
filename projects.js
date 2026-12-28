@@ -52,28 +52,4 @@ const PROJECTS = [
     images: [["scythe_full.jpg", "Full"], ["scythe_head.jpg", "Blade and head"], ["scythe_pommel.jpg", "Pommel"], ["scythe_reference.webp", "Reference sheet"]],
     credit: "3D model by trueone. Fan-made, based on a scythe design from Elden Ring by FromSoftware. Not official.",
   },
-  {
-    title: "Staff Collection",
-    type: "Weapons",
-    text: "A set of fantasy staff and wand designs.",
-    stats: {},
-    wide: true,
-    images: [["staffs.png", "Overview"]],
-  },
-  {
-    title: "Fantasy Blades",
-    type: "Weapons",
-    text: "A set of ornate swords and a scythe.",
-    stats: {},
-    wide: true,
-    images: [["swords.png", "Overview"]],
-  },
-  {
-    title: "Bolt-Action Rifle",
-    type: "Weapons",
-    text: "A textured wood and steel rifle.",
-    stats: {},
-    wide: true,
-    images: [["rifle.png", "Overview"]],
-  },
 ];
