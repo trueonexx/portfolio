@@ -19,6 +19,17 @@ const PROJECTS = [
     images: [["dragon_hero.jpg", "Hero"], ["dragon_head.jpg", "Head"], ["dragon_side.jpg", "Side"], ["dragon_above.jpg", "From above"], ["dragon_wireframe.jpg", "Wireframe (3D view)"]],
   },
   {
+    title: "Dark Keyblade (fan art)",
+    model: "keyblade.js",
+    start: [0.5, 1],
+    type: "Weapons",
+    text: "A dark keyblade in gloss black, gunmetal, silver and gold, with winged guards, a chained blade and a crown keychain.",
+    stats: {},
+    wide: true,
+    images: [["keyblade_hero.jpg", "Full"], ["keyblade_head.jpg", "Head"], ["keyblade_hilt.jpg", "Hilt"], ["keyblade_front.jpg", "Front"]],
+    credit: "3D model by trueone. Fan art based on the keyblades from Kingdom Hearts, which belong to Square Enix and Disney. Not official and not for sale.",
+  },
+  {
     title: "Dragon Warlord Armour",
     owner: "trueone",
     type: "Armour",
