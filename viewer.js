@@ -31,7 +31,14 @@ async function view3d(canvas, file, start = [0.5, 1], status = () => {}) {
     uniform mat3 R; uniform vec2 S; out vec3 N; out vec2 T; out vec3 Q;
     void main() { vec3 q = R * p; float w = 4.0 - q.z; N = R * n; T = t; Q = q; gl_Position = vec4(q.xy * S, -q.z * w * 0.3, w); }`));
   gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, `
-    in vec3 N; in vec2 T; in vec3 Q; uniform sampler2D map, bump, light; uniform float metal, bumpy, glows; out vec4 o;
+    in vec3 N; in vec2 T; in vec3 Q; uniform sampler2D map, bump, light; uniform float metal, bumpy, glows, shine; out vec4 o;
+    float strip(float v, float c, float w) { return smoothstep(w, w * 0.55, abs(v - c)); }
+    float studio(vec3 r) {  // soft light panels reflected in glossy parts
+      float a = strip(r.y, 0.80, 0.13) * smoothstep(1.0, 0.5, abs(r.x));
+      float b = strip(r.x, -0.72, 0.10) * smoothstep(0.75, 0.2, abs(r.y - 0.15));
+      float c = strip(r.x, 0.86, 0.09) * smoothstep(0.7, 0.1, abs(r.y - 0.1));
+      return a + 0.7 * b + 0.45 * c + 0.04 * smoothstep(-0.1, 0.9, r.y);
+    }
     void main() {
       vec3 n = normalize(N) * (gl_FrontFacing ? 1.0 : -1.0);
       if (bumpy > 0.5) {  // normal map, with the tangent frame worked out from screen derivatives
@@ -48,6 +55,11 @@ async function view3d(canvas, file, start = [0.5, 1], status = () => {}) {
       float rim = pow(1.0 - max(n.z, 0.0), 3.0);
       float gloss = pow(max(dot(n, normalize(vec3(-0.25, 0.3, 1.0))), 0.0), 24.0) * metal;
       vec3 c = base * (0.35 + 2.2 * key + 0.7 * fill) + rim * 0.08 + gloss * 0.35;
+      if (shine > 0.0) {
+        vec3 r = reflect(vec3(0.0, 0.0, -1.0), n);
+        float edge = pow(1.0 - max(n.z, 0.0), 4.0);
+        c += shine * studio(r) * (vec3(0.16) + 2.2 * base + 0.6 * edge) + shine * edge * vec3(0.06, 0.04, 0.08);
+      }
       if (glows > 0.5) c = mix(c, base * 1.15, texture(light, T).r);  // glowing areas ignore the lighting
       o = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);
     }`));
@@ -73,6 +85,7 @@ async function view3d(canvas, file, start = [0.5, 1], status = () => {}) {
     for (const part of parts) {
       gl.uniform1f(gl.getUniformLocation(prog, "metal"), part.metal ? 1 : 0);
       gl.uniform1f(gl.getUniformLocation(prog, "bumpy"), part.bump ? 1 : 0);
+      gl.uniform1f(gl.getUniformLocation(prog, "shine"), part.shine || 0);
       gl.uniform1f(gl.getUniformLocation(prog, "glows"), part.glow ? 1 : 0);
       gl.activeTexture(gl.TEXTURE2);
       gl.bindTexture(gl.TEXTURE_2D, part.glow);
@@ -137,7 +150,7 @@ async function view3d(canvas, file, start = [0.5, 1], status = () => {}) {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
     gl.bindVertexArray(null);
-    return { vao, tex: await texture(m.tex), bump: m.bump ? await texture(m.bump) : null, glow: m.glow ? await texture(m.glow) : null, metal: m.metal, count: idx.byteLength / 4 };
+    return { vao, tex: await texture(m.tex), bump: m.bump ? await texture(m.bump) : null, glow: m.glow ? await texture(m.glow) : null, metal: m.metal, shine: m.shine, count: idx.byteLength / 4 };
   };
 
   const load = async (name) => {

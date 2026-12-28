@@ -8,6 +8,17 @@ const SITE = {
 // images: [file in the images folder, label]. The first one is the cover.
 const PROJECTS = [
   {
+    title: "Nocturne Hypercar",
+    owner: "trueone",
+    model: "car.js",
+    start: [0.75, 1.15],
+    type: "Vehicles",
+    text: "An original hypercar concept in violet graphite and carbon, with triple-blade front lights, glowing turbine wheels and a full-width tail light. Made in high detail for display. The 3D view is a lighter preview.",
+    stats: {},
+    wide: true,
+    images: [["car_hero.jpg", "Hero"], ["car_rear.jpg", "Rear"], ["car_side.jpg", "Side"], ["car_front.jpg", "Front"], ["car_wheel.jpg", "Wheel"], ["car_tail.jpg", "Tail"], ["car_wireframe.jpg", "Wireframe (3D view)"]],
+  },
+  {
     title: "Veyrskald, Storm Dragon",
     owner: "trueone",
     model: "dragon.js",
