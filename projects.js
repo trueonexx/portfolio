@@ -13,9 +13,9 @@ const PROJECTS = [
     model: "sword.js",
     start: [0.35, 1],
     type: "Weapons",
-    text: "A glowing greatsword with engraved runes, a cloth-wrapped grip and a spiked pommel. Made as a high-poly display piece, with a lighter version built to Roblox's triangle and texture limits. The 3D view shows the Roblox version.",
-    stats: { "Roblox version": "1,094 triangles", "Textures": "1024 × 1024" },
-    images: [["ember_hero.jpg", "Hero"], ["ember_blade.jpg", "Blade"], ["ember_handle.jpg", "Handle"], ["ember_wireframe.jpg", "Wireframe (Roblox version)"]],
+    text: "A glowing greatsword with engraved runes, a cloth-wrapped grip and a spiked pommel. Built to fit Roblox's triangle and texture limits.",
+    stats: { "Triangles": "1,094", "Textures": "1024 × 1024" },
+    images: [["ember_hero.jpg", "Hero"], ["ember_blade.jpg", "Blade"], ["ember_handle.jpg", "Handle"], ["ember_wireframe.jpg", "Wireframe"]],
     credit: "3D model by trueone, based on a reference design.",
   },
   {
