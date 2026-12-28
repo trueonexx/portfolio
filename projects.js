@@ -36,7 +36,7 @@ const PROJECTS = [
     owner: "trueone",
     model: true,
     type: "Weapons",
-    text: "A high-detail showcase model, not for use in-game. The 4K 3D view is a large download.",
+    text: "A high-detail showcase model, not for use in-game.",
     stats: { "Triangles": "about 2.2 million", "Textures": "4K", "Parts": "30" },
     images: [["scythe_full.jpg", "Full"], ["scythe_head.jpg", "Blade and head"], ["scythe_pommel.jpg", "Pommel"]],
   },
