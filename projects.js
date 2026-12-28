@@ -1,7 +1,7 @@
 // Edit this file to change the name, the text, or to add new pieces.
 const SITE = {
   studio: "trueone",
-  about: "trueone creates weapons, armour and clothing for Roblox. From low-poly game assets to detailed showcase pieces, our work focuses on clear shapes, hand-crafted detail and a style that stands out in-game. Looking for something for your project? Message us on Discord.",
+  about: "trueone creates high-poly weapons, armour, hair and clothing. Our work focuses on clear shapes, hand-crafted detail and a style that stands out. The designs on this site are just for display. Need something for your game? We can make models that meet Roblox's triangle and texture requirements. Looking for something for your project? Message us on Discord.",
   contact: "Discord: tristana1909",
 };
 
@@ -22,7 +22,7 @@ const PROJECTS = [
     title: "Plate Armour",
     owner: "trueone",
     type: "Armour",
-    text: "A low-poly armour set with painted wear, stitching and chainmail.",
+    text: "An armour set with painted wear, stitching and chainmail.",
     stats: { "Triangles": "3,280", "Textures": "4 maps at 1024", "Format": "FBX" },
     images: [["armor_hero.jpg", "Hero"], ["armor_front.jpg", "Front"], ["armor_side.jpg", "Side"], ["armor_back.jpg", "Back"], ["armor_wireframe.jpg", "Wireframe"]],
   },
@@ -30,7 +30,7 @@ const PROJECTS = [
     title: "Valerio Notturno",
     owner: "trueone",
     type: "Clothing",
-    text: "An original classic Shirt and Pants outfit, shown on an R6 rig with low-poly hair and collar.",
+    text: "An original classic Shirt and Pants outfit, shown on an R6 rig with custom 3D hair and collar.",
     stats: { "Templates": "585 × 559", "Hair": "2,638 triangles", "Collar": "540 triangles" },
     images: [["valerio_threequarter.jpg", "Three-quarter"], ["valerio_front.jpg", "Front"], ["valerio_side.jpg", "Side"], ["valerio_back.jpg", "Back"], ["valerio_closeup.jpg", "Close-up"], ["valerio_sheet.jpg", "All views"]],
   },
