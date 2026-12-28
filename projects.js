@@ -49,7 +49,7 @@ const PROJECTS = [
     model: "sword.js",
     start: [0.35, 1],
     type: "Weapons",
-    text: "A glowing greatsword with engraved runes, a cloth-wrapped grip and a spiked pommel. Built to fit Roblox's triangle and texture limits.",
+    text: "A glowing greatsword with engraved runes, a cloth-wrapped grip and a spiked pommel.",
     stats: { "Triangles": "1,094", "Textures": "1024 × 1024" },
     images: [["ember_hero.jpg", "Hero"], ["ember_blade.jpg", "Blade"], ["ember_handle.jpg", "Handle"], ["ember_wireframe.jpg", "Wireframe"]],
     credit: "3D model by trueone, based on a reference design.",
