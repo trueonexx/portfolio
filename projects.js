@@ -19,15 +19,6 @@ const PROJECTS = [
     images: [["car_hero.jpg", "Hero"], ["car_rear.jpg", "Rear"], ["car_side.jpg", "Side"], ["car_front.jpg", "Front"], ["car_wheel.jpg", "Wheel"], ["car_tail.jpg", "Tail"], ["car_wireframe.jpg", "Wireframe (3D view)"]],
   },
   {
-    title: "Nocturne Hypercar (Low Poly)",
-    owner: "trueone",
-    type: "Vehicles",
-    wide: true,
-    text: "A game-ready low-poly version of the Nocturne hypercar. The body and four wheels are separate so the wheels can spin, with the paint, carbon and details baked into textures.",
-    stats: { "Triangles": "36,700 (12 pieces)", "Textures": "4 maps at 1024", "Format": "FBX" },
-    images: [["carlow_hero.jpg", "Hero"], ["carlow_rear.jpg", "Rear"], ["carlow_side.jpg", "Side"], ["carlow_front.jpg", "Front"], ["carlow_wire_hero.jpg", "Wireframe"]],
-  },
-  {
     title: "Veyrskald, Storm Dragon",
     owner: "trueone",
     model: "dragon.js",
