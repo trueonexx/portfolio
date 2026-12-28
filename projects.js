@@ -1,0 +1,67 @@
+// Edit this file to change the name, the text, or to add new pieces.
+const SITE = {
+  studio: "trueone",
+  about: "trueone creates weapons, armour and clothing for Roblox. From low-poly game assets to detailed showcase pieces, our work focuses on clear shapes, hand-crafted detail and a style that stands out in-game. Looking for something for your project? Message us on Discord.",
+  contact: "Discord: tristana1909",
+};
+
+// images: [file in the images folder, label]. The first one is the cover.
+const PROJECTS = [
+  {
+    title: "Plate Armour",
+    owner: "trueone",
+    type: "Armour",
+    text: "A low-poly armour set with painted wear, stitching and chainmail.",
+    stats: { "Triangles": "3,280", "Textures": "4 maps at 1024", "Format": "FBX" },
+    images: [["armor_hero.jpg", "Hero"], ["armor_front.jpg", "Front"], ["armor_side.jpg", "Side"], ["armor_back.jpg", "Back"], ["armor_wireframe.jpg", "Wireframe"]],
+  },
+  {
+    title: "Valerio Notturno",
+    owner: "trueone",
+    type: "Clothing",
+    text: "An original classic Shirt and Pants outfit, shown on an R6 rig with low-poly hair and collar.",
+    stats: { "Templates": "585 × 559", "Hair": "2,638 triangles", "Collar": "540 triangles" },
+    images: [["valerio_threequarter.jpg", "Three-quarter"], ["valerio_front.jpg", "Front"], ["valerio_side.jpg", "Side"], ["valerio_back.jpg", "Back"], ["valerio_closeup.jpg", "Close-up"], ["valerio_sheet.jpg", "All views"]],
+  },
+  {
+    title: "Giorno Giovanna (fan art)",
+    type: "Clothing",
+    text: "Fan art by trueone. Giorno Giovanna is from JoJo's Bizarre Adventure by Hirohiko Araki. Not official and not for sale.",
+    stats: {},
+    wide: true,
+    images: [["giorno_fanart.jpg", "All views"]],
+  },
+  {
+    title: "Reaper Scythe",
+    owner: "trueone",
+    model: true,
+    type: "Weapons",
+    text: "A high-detail showcase model, not for use in-game. The 4K 3D view is a large download.",
+    stats: { "Triangles": "about 2.2 million", "Textures": "4K", "Parts": "30" },
+    images: [["scythe_full.jpg", "Full"], ["scythe_head.jpg", "Blade and head"], ["scythe_pommel.jpg", "Pommel"]],
+  },
+  {
+    title: "Staff Collection",
+    type: "Weapons",
+    text: "A set of fantasy staff and wand designs.",
+    stats: {},
+    wide: true,
+    images: [["staffs.png", "Overview"]],
+  },
+  {
+    title: "Fantasy Blades",
+    type: "Weapons",
+    text: "A set of ornate swords and a scythe.",
+    stats: {},
+    wide: true,
+    images: [["swords.png", "Overview"]],
+  },
+  {
+    title: "Bolt-Action Rifle",
+    type: "Weapons",
+    text: "A textured wood and steel rifle.",
+    stats: {},
+    wide: true,
+    images: [["rifle.png", "Overview"]],
+  },
+];
