@@ -1,7 +1,7 @@
 // Edit this file to change the name, the text, or to add new pieces.
 const SITE = {
   studio: "trueone",
-  about: "trueone creates high-poly weapons, armour, hair and clothing. Our work focuses on clear shapes, hand-crafted detail and a style that stands out. The designs on this site are just for display. Need something for your game? We can make models that meet Roblox's triangle and texture requirements. Looking for something for your project? Message us on Discord.",
+  about: "trueone creates weapons, armour, hair and clothing. Our work focuses on clear shapes, hand-crafted detail and a style that stands out. The designs on this site are just for display. Need something for your game? Looking for something for your project? Message us on Discord.",
   contact: "Discord: tristana1909",
 };
 
