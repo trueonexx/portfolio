@@ -138,7 +138,7 @@ async function view3d(canvas, quality, status = () => {}) {
     const built = [];
     if (name === "hd") {
       for (let i = 0; i < 4; i++) {
-        say("Loading 4K model, part " + (i + 1) + " of 4");
+        say("You can rotate it now. 4K detail is loading: " + (i + 1) + " of 4");
         await addScript("model_hd/" + i + ".js");
         built.push(await build(window.HD[i], true));
         delete window.HD[i];
@@ -152,9 +152,18 @@ async function view3d(canvas, quality, status = () => {}) {
     return built;
   };
 
-  const select = async (name, say) => {
+  const select = async (name, status) => {
     wanted = name;
+    const say = (text) => { if (wanted === name) status(text); };
     try {
+      if (name === "hd" && !models.hd) {
+        // show the light model at once, so nobody waits at a black screen
+        say("Loading 3D model");
+        const light = await (models.light ||= load("light", say));
+        if (wanted !== name) return;
+        parts = light;
+        draw();
+      }
       models[name] ||= load(name, say);
       const built = await models[name];
       if (wanted !== name) return;
@@ -163,7 +172,7 @@ async function view3d(canvas, quality, status = () => {}) {
       draw();
     } catch (error) {
       delete models[name];
-      say("The 3D model could not load. Try the light version.");
+      say(parts.length ? "The 4K version could not load. Showing the light one." : "The 3D model could not load.");
       console.error(error);
     }
   };

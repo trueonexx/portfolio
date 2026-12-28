@@ -54,7 +54,7 @@ function open(p) {
   const status = $(".status", viewer);
   status.textContent = "";
   if (p.model) {
-    let views = [["3D 4K", "hd"], ["3D light", "light"]];
+    let views = [["3D view", "light"]];
     // phones and small screens get the light model first, as the 4K one needs a lot of memory
     if (matchMedia("(max-width: 720px), (pointer: coarse)").matches) views = views.reverse();
     thumbs.prepend(...views.map(([name, quality]) => {

@@ -36,7 +36,7 @@ const PROJECTS = [
     owner: "trueone",
     model: true,
     type: "Weapons",
-    text: "A high-detail showcase model, not for use in-game. The 4K 3D view is a large download.",
+    text: "A high-detail showcase model, not for use in-game. The stats are for the original; the 3D view is a lighter preview.",
     stats: { "Triangles": "about 2.2 million", "Textures": "4K", "Parts": "30" },
     images: [["scythe_full.jpg", "Full"], ["scythe_head.jpg", "Blade and head"], ["scythe_pommel.jpg", "Pommel"], ["scythe_reference.webp", "Reference sheet"]],
     credit: "3D model by trueone. Fan-made, based on a scythe design from Elden Ring by FromSoftware. Not official.",
