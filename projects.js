@@ -8,6 +8,23 @@ const SITE = {
 // images: [file in the images folder, label]. The first one is the cover.
 const PROJECTS = [
   {
+    title: "Kestrel SP-7 Spaceplane",
+    owner: "trueone",
+    type: "Vehicles",
+    text: "An original low-poly lifting-body spaceplane with a ceramic-white hull, a black heat shield, ember-orange accents and moving control surfaces.",
+    stats: { "Triangles": "18,250 (4 meshes)", "Textures": "5 maps at 1024", "Formats": "GLB, FBX, BLEND" },
+    wide: true,
+    images: [["kestrel_look_1_hero.jpg", "Hero"], ["kestrel_look_2_side.jpg", "Side"], ["kestrel_look_3_rear.jpg", "Rear"]],
+  },
+  {
+    title: "Gargoyle Statue",
+    owner: "trueone",
+    type: "Creatures",
+    text: "A gothic statue of a winged gargoyle crouched over a tomb, with skulls, ravens, roses and iron railings.",
+    stats: {},
+    images: [["gargoyle_front.jpg", "Front"], ["gargoyle_three_quarter.jpg", "Three quarter"], ["gargoyle_back.jpg", "Back"], ["gargoyle_head.jpg", "Head"]],
+  },
+  {
     title: "Dark Keyblade (fan art)",
     model: "keyblade.js",
     start: [0.5, 1],
